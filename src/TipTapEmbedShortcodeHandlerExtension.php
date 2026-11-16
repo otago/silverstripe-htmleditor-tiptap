@@ -19,7 +19,7 @@ class TipTapEmbedShortcodeHandlerExtension extends Extension
      *
      * @param array<string, mixed> $arguments
      */
-    public function onBeforeParse(string &$content): string
+    public function onBeforeParse(&$content): string
     {
         // works on front, but not in backend. todo: fix this.
         //return $content;
@@ -66,7 +66,7 @@ class TipTapEmbedShortcodeHandlerExtension extends Extension
                     htmlspecialchars($src, ENT_QUOTES, 'UTF-8')
                 );
             },
-            $content
+            $content ? $content : ""
         );
         $content = $html;
         return $content;
